@@ -1,0 +1,231 @@
+/* Estilos específicos para el dashboard de estudiantes */
+
+/* Ocultar elementos de profesor por defecto */
+.professor-only {
+  display: none !important;
+}
+
+/* Mostrar elementos de estudiante */
+.student-only {
+  display: block !important;
+}
+
+/* Estilos para el tema verde de estudiantes */
+.student-theme {
+  --primary-color: #10b981;
+  --primary-light: #34d399;
+  --primary-dark: #059669;
+  --secondary-color: #6ee7b7;
+  --accent-color: #a7f3d0;
+}
+
+/* Navbar para estudiantes */
+.student-navbar {
+  background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+}
+
+/* Tabs para estudiantes */
+.student-tabs {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #a7f3d0;
+}
+
+.student-tab-active {
+  background: white;
+  color: #059669;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.1);
+}
+
+.student-tab-inactive {
+  color: #6b7280;
+  transition: all 0.3s ease;
+}
+
+.student-tab-inactive:hover {
+  color: #059669;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Botones para estudiantes */
+.student-btn-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.1);
+}
+
+.student-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px -3px rgba(16, 185, 129, 0.2);
+}
+
+/* Cards para estudiantes */
+.student-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.1);
+  border: 1px solid #d1fae5;
+}
+
+/* Inputs para estudiantes */
+.student-input {
+  border: 2px solid #d1fae5;
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+}
+
+.student-input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+  outline: none;
+}
+
+/* Estadísticas para estudiantes */
+.student-stats-card {
+  border-radius: 16px;
+  padding: 24px;
+  color: white;
+  box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.student-stats-blue {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+.student-stats-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.student-stats-orange {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+/* Formulario de subida para estudiantes */
+.student-upload-form {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 25px -3px rgba(16, 185, 129, 0.1);
+  border: 1px solid #d1fae5;
+}
+
+.student-upload-section {
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.student-upload-green {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #a7f3d0;
+}
+
+.student-upload-blue {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #93c5fd;
+}
+
+.student-upload-purple {
+  background: linear-gradient(135deg, #faf5ff 0%, #e9d5ff 100%);
+  border: 1px solid #c4b5fd;
+}
+
+/* Área de drop para archivos */
+.student-drop-zone {
+  border: 2px dashed #d1fae5;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.student-drop-zone:hover {
+  border-color: #10b981;
+  background: #f0fdf4;
+}
+
+/* Animaciones para estudiantes */
+@keyframes studentPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.student-pulse {
+  animation: studentPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Responsive para estudiantes */
+@media (max-width: 768px) {
+  .student-upload-form {
+    padding: 20px;
+  }
+  
+  .student-upload-section {
+    padding: 16px;
+  }
+  
+  .student-drop-zone {
+    padding: 32px 16px;
+  }
+}
+
+/* Estados de carga para estudiantes */
+.student-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.student-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #d1fae5;
+  border-top: 3px solid #10b981;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mensajes de estado para estudiantes */
+.student-success {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.student-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 8px 0;
+}
+
+.student-warning {
+  background: #fffbeb;
+  border: 1px solid #fed7aa;
+  color: #92400e;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin: 8px 0;
+}

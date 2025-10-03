@@ -1,0 +1,26 @@
+# Placeholder for Home Screen Screenshot
+
+This file should contain a screenshot of the Home screen showing:
+- Header with "Hola, [User Name]" and role badge
+- Tab navigation (Listado / Mi Perfil)
+- Active tab content (either task list or profile)
+- Task list with cards showing title and due date (if Listado tab is active)
+- User profile information (if Mi Perfil tab is active)
+- Logout button (if Mi Perfil tab is active)
+- Clean, modern design with NativeWind styling
+
+To capture this screenshot:
+1. Run the app with `npm start`
+2. Complete login process
+3. Navigate to the Home screen
+4. Take a screenshot showing the complete home interface
+5. Replace this placeholder file with the actual screenshot
+
+The screenshot should demonstrate:
+- Personalized header with user name and role badge
+- Functional tab navigation
+- Either task list with mock data or user profile
+- Modern UI design with proper spacing
+- Accessibility features (if visible in the screenshot)
+- Consistent styling with the app's design system
+- Pull-to-refresh functionality (if visible)

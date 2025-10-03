@@ -1,0 +1,24 @@
+# Placeholder for Register Screen Screenshot
+
+This file should contain a screenshot of the Register screen showing:
+- "Crear Cuenta" title
+- Name input field
+- Email input field
+- Password input field
+- Role selector (Estudiante/Profesor buttons)
+- "Crear Cuenta" button
+- "Inicia sesión aquí" link
+- Clean, modern design with NativeWind styling
+
+To capture this screenshot:
+1. Run the app with `npm start`
+2. Navigate to the Register screen
+3. Take a screenshot showing the complete registration form
+4. Replace this placeholder file with the actual screenshot
+
+The screenshot should demonstrate:
+- Role selector with visual selection state
+- Proper form validation (if any errors are visible)
+- Modern UI design with proper spacing
+- Accessibility features (if visible in the screenshot)
+- Consistent styling with the app's design system

@@ -1,0 +1,21 @@
+# Placeholder for Login Screen Screenshot
+
+This file should contain a screenshot of the Login screen showing:
+- School Tasks logo/title
+- Email input field
+- Password input field  
+- "Ingresar" button
+- "Crear cuenta" link
+- Clean, modern design with NativeWind styling
+
+To capture this screenshot:
+1. Run the app with `npm start`
+2. Navigate to the Login screen
+3. Take a screenshot showing the complete login form
+4. Replace this placeholder file with the actual screenshot
+
+The screenshot should demonstrate:
+- Proper form validation (if any errors are visible)
+- Modern UI design with proper spacing
+- Accessibility features (if visible in the screenshot)
+- Consistent styling with the app's design system

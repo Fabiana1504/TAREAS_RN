@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Tareas Escolares</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'><path d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="/src/main.ts"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-50">
+    <!-- Navbar superior -->
+    <nav class="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 shadow-2xl border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo y título -->
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                        <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Sistema de Tareas</h1>
+                        <p class="text-sm text-white/80" id="welcomeMessage">Bienvenido al sistema</p>
+                    </div>
+                </div>
+                
+                <!-- Información del usuario -->
+                <div class="flex items-center space-x-6">
+                    <div class="text-right">
+                        <p class="text-lg font-semibold text-white" id="userName">Cargando...</p>
+                        <div class="flex items-center space-x-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/20 text-white" id="userRole">Cargando...</span>
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        </div>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center shadow-lg">
+                        <span class="text-lg font-bold text-white" id="userInitials">U</span>
+                    </div>
+                    <button id="logoutBtn" class="flex items-center px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl transition-all duration-200 backdrop-blur-sm border border-white/20">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Tabs de navegación -->
+        <div class="mb-8">
+            <!-- Tabs para Profesores -->
+            <div id="professorTabs" class="flex space-x-1 bg-gradient-to-r from-blue-50 to-purple-50 p-1 rounded-2xl shadow-lg border border-white/20">
+                <button id="tasksTab" class="flex-1 py-4 px-6 text-sm font-semibold rounded-xl bg-white text-blue-600 shadow-lg transition-all duration-300 hover:shadow-xl">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    Mis Tareas
+                </button>
+                <button id="submissionsTab" class="flex-1 py-4 px-6 text-sm font-semibold rounded-xl text-gray-600 hover:text-blue-600 hover:bg-white/50 transition-all duration-300">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    Revisar Entregas
+                </button>
+                <button id="analyticsTab" class="flex-1 py-4 px-6 text-sm font-semibold rounded-xl text-gray-600 hover:text-blue-600 hover:bg-white/50 transition-all duration-300">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    Estadísticas
+                </button>
+            </div>
+
+            <!-- Tabs para Estudiantes -->
+            <div id="studentTabs" class="flex space-x-1 student-tabs p-1 rounded-2xl shadow-lg">
+                <button id="myTasksTab" class="flex-1 py-4 px-6 text-sm font-semibold rounded-xl bg-white text-green-600 shadow-lg transition-all duration-300 hover:shadow-xl">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    Tareas Asignadas
+                </button>
+                <button id="mySubmissionsTab" class="flex-1 py-4 px-6 text-sm font-semibold rounded-xl text-gray-600 hover:text-green-600 hover:bg-white/50 transition-all duration-300">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    Mis Entregas
+                </button>
+                <button id="uploadTab" class="flex-1 py-4 px-6 text-sm font-semibold rounded-xl text-gray-600 hover:text-green-600 hover:bg-white/50 transition-all duration-300">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    Subir Trabajo
+                </button>
+            </div>
+        </div>
+
+        <!-- Contenido de Tareas para Profesores -->
+        <div id="tasksContent" class="space-y-6">
+            <!-- Header de tareas para profesores -->
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Gestión de Tareas</h2>
+                    <p class="text-gray-600 mt-2">Crea, edita y administra las tareas asignadas a tus estudiantes</p>
+                </div>
+                <button id="createTaskBtn" class="flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Nueva Tarea
+                </button>
+            </div>
+
+            <!-- Filtros y búsqueda -->
+            <div class="card">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" id="searchTasks" placeholder="Buscar tareas por título o descripción..." 
+                               class="input" />
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="statusFilter" class="input">
+                            <option value="">Todos los estados</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="completed">Completadas</option>
+                            <option value="overdue">Vencidas</option>
+                        </select>
+                        <button id="refreshTasksBtn" class="btn-outline">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de tareas -->
+            <div class="card overflow-hidden">
+                <div class="loading-overlay" id="tasksLoading">
+                    <div class="flex flex-col items-center">
+                        <div class="animate-spin rounded-full h-8 w-8 border-2 border-blue-600 border-t-transparent mb-4"></div>
+                        <p class="text-gray-600">Cargando tareas...</p>
+                    </div>
+                </div>
+                <div id="tasksTable" class="hidden">
+                    <!-- Tabla de tareas se llenará dinámicamente -->
+                </div>
+                <div id="tasksEmpty" class="empty-state hidden">
+                    <div class="empty-state-icon">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="empty-state-title">No hay tareas disponibles</h3>
+                    <p class="empty-state-description">Crea una nueva tarea para comenzar a gestionar el contenido académico</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido de Tareas para Estudiantes -->
+        <div id="myTasksContent" class="space-y-6 hidden">
+            <!-- Header de tareas para estudiantes -->
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">Mis Tareas</h2>
+                    <p class="text-gray-600 mt-2">Revisa las tareas asignadas por tu profesor y entrega tus trabajos</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 px-4 py-2 bg-green-100 rounded-xl">
+                        <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-sm font-medium text-green-700">Tareas Activas</span>
+                    </div>
+                    <div class="flex items-center space-x-2 px-4 py-2 bg-blue-100 rounded-xl">
+                        <span class="text-sm font-medium text-blue-700">Pendientes: <span id="pendingCount" class="font-bold">0</span></span>
+                    </div>
+                    <div class="flex items-center space-x-2 px-4 py-2 bg-purple-100 rounded-xl">
+                        <span class="text-sm font-medium text-purple-700">Entregadas: <span id="submittedCount" class="font-bold">0</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros y búsqueda para estudiantes -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" id="searchMyTasks" placeholder="Buscar tareas por título o descripción..." 
+                               class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200" />
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="statusFilterMyTasks" class="px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200">
+                            <option value="">Todas las tareas</option>
+                            <option value="pending">Pendientes</option>
+                            <option value="submitted">Entregadas</option>
+                            <option value="overdue">Vencidas</option>
+                        </select>
+                        <button id="refreshMyTasksBtn" class="px-4 py-3 bg-green-50 hover:bg-green-100 text-green-600 rounded-xl transition-all duration-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de tareas para estudiantes -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                <div class="loading-overlay" id="myTasksLoading">
+                    <div class="flex flex-col items-center">
+                        <div class="animate-spin rounded-full h-8 w-8 border-2 border-green-600 border-t-transparent mb-4"></div>
+                        <p class="text-gray-600">Cargando tareas...</p>
+                    </div>
+                </div>
+                <div id="myTasksTable" class="hidden">
+                    <!-- Tabla de tareas para estudiantes se llenará dinámicamente -->
+                </div>
+                <div id="myTasksEmpty" class="empty-state hidden">
+                    <div class="empty-state-icon">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="empty-state-title">No hay tareas asignadas</h3>
+                    <p class="empty-state-description">Tu profesor aún no ha asignado tareas. Revisa más tarde.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido de Entregas -->
+        <div id="submissionsContent" class="space-y-6 hidden">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Gestión de Entregas</h2>
+                <p class="text-gray-600">Revisa y administra las entregas de los estudiantes</p>
+            </div>
+
+            <!-- Selector de tarea para profesores -->
+            <div id="taskSelector" class="card hidden">
+                <label for="taskSelect" class="block text-sm font-medium text-gray-700 mb-2">
+                    Seleccionar Tarea
+                </label>
+                <select id="taskSelect" class="input">
+                    <option value="">Selecciona una tarea para ver sus entregas</option>
+                </select>
+            </div>
+
+            <div id="submissionsList" class="card overflow-hidden">
+                <div class="loading-overlay" id="submissionsLoading">
+                    <div class="flex flex-col items-center">
+                        <div class="animate-spin rounded-full h-8 w-8 border-2 border-blue-600 border-t-transparent mb-4"></div>
+                        <p class="text-gray-600">Cargando entregas...</p>
+                    </div>
+                </div>
+                <div id="submissionsTable" class="hidden">
+                    <!-- Tabla de entregas se llenará dinámicamente -->
+                </div>
+                <div id="submissionsEmpty" class="empty-state hidden">
+                    <div class="empty-state-icon">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                    </div>
+                    <h3 class="empty-state-title">No hay entregas disponibles</h3>
+                    <p class="empty-state-description">Las entregas aparecerán aquí cuando estén disponibles</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido de Mis Entregas para Estudiantes -->
+        <div id="mySubmissionsContent" class="space-y-6 hidden">
+            <div>
+                <h2 class="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">Mis Entregas</h2>
+                <p class="text-gray-600 mt-2">Revisa el estado de tus trabajos entregados</p>
+            </div>
+
+            <!-- Estadísticas de entregas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-r from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-blue-100 text-sm">Total Entregas</p>
+                            <p class="text-3xl font-bold" id="totalSubmissions">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-green-500 to-green-600 rounded-2xl p-6 text-white shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-green-100 text-sm">Entregadas a Tiempo</p>
+                            <p class="text-3xl font-bold" id="onTimeSubmissions">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-green-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-orange-500 to-orange-600 rounded-2xl p-6 text-white shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-orange-100 text-sm">Pendientes</p>
+                            <p class="text-3xl font-bold" id="pendingSubmissions">0</p>
+                        </div>
+                        <svg class="w-12 h-12 text-orange-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de entregas -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                <div class="loading-overlay" id="mySubmissionsLoading">
+                    <div class="flex flex-col items-center">
+                        <div class="animate-spin rounded-full h-8 w-8 border-2 border-green-600 border-t-transparent mb-4"></div>
+                        <p class="text-gray-600">Cargando entregas...</p>
+                    </div>
+                </div>
+                <div id="mySubmissionsTable" class="hidden">
+                    <!-- Tabla de entregas para estudiantes se llenará dinámicamente -->
+                </div>
+                <div id="mySubmissionsEmpty" class="empty-state hidden">
+                    <div class="empty-state-icon">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                        </svg>
+                    </div>
+                    <h3 class="empty-state-title">No hay entregas</h3>
+                    <p class="empty-state-description">Aún no has entregado ningún trabajo. Ve a la pestaña "Subir Trabajo" para entregar tu primera tarea.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido de Subir PDF para Estudiantes -->
+        <div id="uploadContent" class="space-y-6 hidden">
+            <div>
+                <h2 class="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">Entregar Trabajo</h2>
+                <p class="text-gray-600 mt-2">Sube tu trabajo para la tarea seleccionada</p>
+            </div>
+
+            <!-- Formulario de entrega para estudiantes -->
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+                <form id="uploadForm" class="space-y-8" enctype="multipart/form-data">
+                    <!-- Selección de tarea -->
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200">
+                        <label for="taskSelectUpload" class="block text-lg font-semibold text-gray-800 mb-3">
+                            📋 Seleccionar Tarea
+                        </label>
+                        <select id="taskSelectUpload" name="taskId" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200 text-lg">
+                            <option value="">Selecciona una tarea para entregar</option>
+                        </select>
+                        <p class="mt-2 text-sm text-gray-600">Elige la tarea para la cual quieres subir tu trabajo</p>
+                    </div>
+
+                    <!-- Descripción del trabajo -->
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+                        <label for="workDescription" class="block text-lg font-semibold text-gray-800 mb-3">
+                            📝 Descripción del Trabajo
+                        </label>
+                        <textarea id="workDescription" name="description" rows="4" 
+                                  class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 resize-none"
+                                  placeholder="Describe brevemente tu trabajo, qué incluye, metodología utilizada, etc."></textarea>
+                        <p class="mt-2 text-sm text-gray-600">Opcional: Agrega una descripción de tu trabajo</p>
+                    </div>
+
+                    <!-- Subida de archivo -->
+                    <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-200">
+                        <label for="fileInput" class="block text-lg font-semibold text-gray-800 mb-3">
+                            📄 Archivo PDF
+                        </label>
+                        <div class="mt-1 flex justify-center px-6 pt-12 pb-12 border-2 border-dashed border-gray-300 rounded-2xl hover:border-green-400 transition-all duration-200 bg-white">
+                            <div class="space-y-4 text-center">
+                                <svg class="mx-auto h-16 w-16 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <div class="flex text-lg text-gray-600">
+                                    <label for="fileInput" class="relative cursor-pointer bg-white rounded-md font-medium text-green-600 hover:text-green-500 focus-within:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                                        <span>Subir archivo PDF</span>
+                                        <input id="fileInput" name="file" type="file" accept="application/pdf" class="sr-only" required />
+                                    </label>
+                                    <p class="pl-1">o arrastra y suelta aquí</p>
+                                </div>
+                                <p class="text-sm text-gray-500">PDF hasta 10MB</p>
+                            </div>
+                        </div>
+                        <div id="fileError" class="mt-2 text-sm text-red-600 hidden"></div>
+                        
+                        <!-- Área para mostrar archivo seleccionado -->
+                        <div id="selectedFileInfo" class="mt-4 hidden">
+                            <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+                                <div class="flex items-center">
+                                    <svg class="w-8 h-8 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium text-green-800" id="selectedFileName">archivo.pdf</p>
+                                        <p class="text-xs text-green-600" id="selectedFileSize">0 KB</p>
+                                    </div>
+                                    <button type="button" id="removeFileBtn" class="text-green-600 hover:text-green-800 transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje de estado -->
+                    <div id="uploadStatus" class="hidden">
+                        <div id="uploadSuccess" class="bg-green-50 border border-green-200 rounded-xl p-4 hidden">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-green-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="text-green-800 font-medium">¡Trabajo entregado exitosamente!</span>
+                            </div>
+                        </div>
+                        <div id="uploadError" class="bg-red-50 border border-red-200 rounded-xl p-4 hidden">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span id="uploadErrorMessage" class="text-red-800 font-medium">Error al entregar el trabajo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de envío -->
+                    <div class="flex justify-center">
+                        <button type="submit" id="uploadBtn" class="flex items-center px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 text-lg font-semibold">
+                            <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                            </svg>
+                            <span id="uploadBtnText">Entregar Trabajo</span>
+                            <div id="uploadSpinner" class="hidden ml-3">
+                                <div class="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent"></div>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para crear/editar tarea -->
+    <div id="taskModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900" id="taskModalTitle">Nueva Tarea</h3>
+                <button id="closeTaskModal" class="text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="taskForm" class="p-6 space-y-4">
+                <input type="hidden" id="taskId" name="id">
+                
+                <div>
+                    <label for="taskTitle" class="block text-sm font-medium text-gray-700 mb-2">Título</label>
+                    <input type="text" id="taskTitle" name="title" required 
+                           class="input" 
+                           placeholder="Título de la tarea">
+                </div>
+
+                <div>
+                    <label for="taskDescription" class="block text-sm font-medium text-gray-700 mb-2">Descripción</label>
+                    <textarea id="taskDescription" name="description" rows="4" 
+                              class="input" 
+                              placeholder="Descripción detallada de la tarea"></textarea>
+                </div>
+
+                <div>
+                    <label for="taskDueDate" class="block text-sm font-medium text-gray-700 mb-2">Fecha de vencimiento</label>
+                    <input type="datetime-local" id="taskDueDate" name="dueDate" required 
+                           class="input">
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" id="cancelTaskBtn" class="btn-outline">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="saveTaskBtn" class="btn-primary">
+                        <span id="saveTaskBtnText">Guardar</span>
+                        <div id="saveTaskSpinner" class="hidden ml-2">
+                            <div class="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div>
+                        </div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para ver entregas de una tarea -->
+    <div id="submissionsModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-2xl shadow-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center p-6 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900" id="submissionsModalTitle">Entregas de la Tarea</h3>
+                <button id="closeSubmissionsModal" class="text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="submissionsModalContent" class="p-6">
+                <div class="loading-overlay" id="submissionsModalLoading">
+                    <div class="flex flex-col items-center">
+                        <div class="animate-spin rounded-full h-8 w-8 border-2 border-blue-600 border-t-transparent mb-4"></div>
+                        <p class="text-gray-600">Cargando entregas...</p>
+                    </div>
+                </div>
+                <div id="submissionsModalTable" class="hidden">
+                    <!-- Tabla de entregas del modal se llenará dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mensajes de notificación -->
+    <div id="notificationContainer" class="fixed top-4 right-4 z-50"></div>
+</body>
+</html>
+</html>
